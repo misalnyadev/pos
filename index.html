@@ -1,453 +1,85 @@
+
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio Profesional & Manajemen Galeri</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Sistem Pemesanan Aplikasi</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome untuk ikon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#eff6ff',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+<body class="bg-slate-50 text-slate-900">
 
-    <!-- NAVIGASI -->
-    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="bg-brand-600 text-white p-2 rounded-lg font-bold text-xl"><i class="fa-solid fa-code"></i></div>
-                <span class="text-xl font-extrabold tracking-tight text-slate-900">DevPortfolio</span>
-            </div>
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
-                <a href="#beranda" class="hover:text-brand-600 transition">Beranda</a>
-                <a href="#tentang" class="hover:text-brand-600 transition">Tentang</a>
-                <a href="#galeri" class="hover:text-brand-600 transition">Galeri Aplikasi</a>
-                <a href="#kontak" class="hover:text-brand-600 transition">Kontak</a>
-            </nav>
-            <div>
-                <button onclick="openLoginModal()" class="bg-slate-900 hover:bg-brand-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm">
-                    <i class="fa-solid fa-lock mr-2"></i> Admin Login
-                </button>
-            </div>
-        </div>
-    </header>
+    <!-- Navigasi -->
+    <nav class="bg-white shadow-sm p-4 flex justify-between items-center">
+        <h1 class="font-bold text-xl">AppBuilder</h1>
+        <button id="authBtn" onclick="handleAuthAction()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg">Login / Daftar</button>
+    </nav>
 
-    <!-- HERO SECTION -->
-    <section id="beranda" class="relative overflow-hidden py-20 lg:py-32 bg-white border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6 text-center lg:text-left">
-                    <span class="inline-flex items-center space-x-2 bg-brand-50 text-brand-700 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
-                        <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
-                        <span>Fullstack Developer & UI/UX</span>
-                    </span>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight">
-                        Membangun Solusi Digital & <span class="text-brand-600">Aplikasi Modern</span>
-                    </h1>
-                    <p class="text-lg text-slate-600 max-w-xl mx-auto lg:mx-0">
-                        Selamat datang di portofolio profesional saya. Jelajahi berbagai aplikasi live interaktif yang telah saya kembangkan dengan performa tinggi dan desain responsif.
-                    </p>
-                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
-                        <a href="#galeri" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-brand-600/20 transition text-center">
-                            Lihat Galeri Aplikasi
-                        </a>
-                        <a href="#kontak" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-6 py-3 rounded-xl transition text-center">
-                            Hubungi Saya
-                        </a>
-                    </div>
-                </div>
-                <div class="flex justify-center">
-                    <div class="relative w-72 h-72 sm:w-96 sm:96 bg-gradient-to-tr from-brand-600 to-indigo-400 rounded-3xl shadow-2xl flex items-center justify-center text-white overflow-hidden p-6">
-                        <div class="absolute inset-0 bg-black/10"></div>
-                        <div class="relative z-10 text-center space-y-3">
-                            <i class="fa-solid fa-laptop-code text-6xl sm:text-7xl"></i>
-                            <h3 class="text-xl font-bold">Clean Code & Scalable</h3>
-                            <p class="text-xs text-white/80">React, Tailwind, Node.js, PHP</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- TENTANG SAYA -->
-    <section id="tentang" class="py-20 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-                <h2 class="text-3xl font-extrabold text-slate-900">Tentang Saya</h2>
-                <p class="text-slate-600">Memiliki pengalaman dalam merancang dan mengembangkan web aplikasi skala kecil hingga enterprise dengan standar industri terbaik.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                    <div class="w-12 h-12 bg-brand-50 text-brand-600 rounded-xl flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-bolt"></i></div>
-                    <h3 class="text-xl font-bold text-slate-900">Performa Tinggi</h3>
-                    <p class="text-slate-600 text-sm">Optimasi kecepatan akses aplikasi dan efisiensi struktur database untuk pengalaman pengguna optimal.</p>
-                </div>
-                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                    <div class="w-12 h-12 bg-brand-50 text-brand-600 rounded-xl flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-mobile-screen"></i></div>
-                    <h3 class="text-xl font-bold text-slate-900">Responsif Desain</h3>
-                    <p class="text-slate-600 text-sm">Tampilan antarmuka yang fleksibel dan menawan diakses melalui berbagai perangkat mobile, tablet, maupun desktop.</p>
-                </div>
-                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                    <div class="w-12 h-12 bg-brand-50 text-brand-600 rounded-xl flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-shield-halved"></i></div>
-                    <h3 class="text-xl font-bold text-slate-900">Keamanan Terjamin</h3>
-                    <p class="text-slate-600 text-sm">Penerapan standar keamanan modern untuk melindungi data pengguna dan integritas sistem aplikasi.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- GALERI APLIKASI (PUBLIC VIEW) -->
-    <section id="galeri" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
-                <div>
-                    <h2 class="text-3xl font-extrabold text-slate-900">Galeri Aplikasi Live</h2>
-                    <p class="text-slate-600 mt-2">Daftar portofolio aplikasi live yang siap diuji coba secara langsung.</p>
-                </div>
-                <!-- Tombol manajemen admin cepat jika sudah login -->
-                <div id="adminQuickAction" class="mt-4 md:mt-0 hidden">
-                    <button onclick="openDashboard()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm">
-                        <i class="fa-solid fa-gauge mr-2"></i> Buka Panel Admin CRUD
-                    </button>
-                </div>
-            </div>
-
-            <!-- Grid Kartu Aplikasi -->
-            <div id="publicProjectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Data akan dimuat secara dinamis via JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <!-- KONTAK -->
-    <section id="kontak" class="py-20 bg-slate-900 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-            <h2 class="text-3xl font-extrabold">Tertarik Bekerja Sama?</h2>
-            <p class="text-slate-400 max-w-xl mx-auto">Saya terbuka untuk peluang kerja sama proyek baru, konsultasi, atau posisi full-time.</p>
-            <div class="flex justify-center space-x-6 text-2xl pt-2">
-                <a href="#" class="hover:text-brand-500 transition"><i class="fa-brands fa-github"></i></a>
-                <a href="#" class="hover:text-brand-500 transition"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="#" class="hover:text-brand-500 transition"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#" class="hover:text-brand-500 transition"><i class="fa-solid fa-envelope"></i></a>
-            </div>
-        </div>
-    </section>
-
-    <footer class="bg-slate-950 text-slate-500 py-6 text-center text-xs">
-        &copy; 2026 DevPortfolio. All rights reserved.
-    </footer>
-
-    <!-- MODAL LOGIN ADMIN -->
-    <div id="loginModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative space-y-4">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h3 class="text-lg font-bold text-slate-900">Login Administrator</h3>
-                <button onclick="closeLoginModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Username</label>
-                    <input type="text" id="username" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-600 outline-none" placeholder="admin">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Password</label>
-                    <input type="password" id="password" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-600 outline-none" placeholder="admin123">
-                </div>
-                <p id="loginError" class="text-xs text-red-600 hidden">Username atau password salah! (Gunakan admin / admin123)</p>
-                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2 rounded-lg text-sm transition">Masuk Dashboard</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- PANEL ADMIN DASHBOARD (CRUD MODAL / FULL SCREEN OVERLAY) -->
-    <div id="adminDashboard" class="fixed inset-0 z-50 bg-slate-100 hidden flex flex-col overflow-y-auto">
-        <!-- Top bar admin -->
-        <div class="bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center shadow-sm">
-            <div class="flex items-center space-x-3">
-                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded">Panel Admin</span>
-                <h2 class="text-lg font-extrabold text-slate-900">Manajemen Galeri Aplikasi</h2>
-            </div>
-            <div class="flex items-center space-x-4">
-                <button onclick="openAddModal()" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm">
-                    <i class="fa-solid fa-plus mr-2"></i> Tambah Aplikasi Baru
-                </button>
-                <button onclick="closeDashboard()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold transition">
-                    <i class="fa-solid fa-arrow-right-from-bracket mr-2"></i> Keluar Dashboard
-                </button>
+    <!-- Halaman Utama -->
+    <main class="max-w-4xl mx-auto p-6">
+        <div id="content" class="space-y-6">
+            <h2 class="text-3xl font-bold">Selamat Datang di Portal Pemesanan</h2>
+            <div id="servicesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Data Jasa akan dimuat di sini -->
             </div>
         </div>
 
-        <!-- Content dashboard -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-sm">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-xs font-bold">
-                                <th class="p-4">Judul Aplikasi</th>
-                                <th class="p-4">Deskripsi Singkat</th>
-                                <th class="p-4">Link Live Demo</th>
-                                <th class="p-4 text-center">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminTableBody" class="divide-y divide-slate-200">
-                            <!-- Data tabel dari JS -->
-                        </tbody>
-                    </table>
+        <!-- Panel Admin (Tersembunyi secara default) -->
+        <div id="adminPanel" class="hidden space-y-6 mt-10">
+            <h2 class="text-2xl font-bold">Dashboard Admin</h2>
+            
+            <!-- Konfigurasi Supabase -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h3 class="font-bold text-lg mb-4">Konfigurasi Koneksi (Pribadi)</h3>
+                <div class="grid grid-cols-1 gap-4">
+                    <input type="password" id="sbUrl" placeholder="Supabase URL" class="border p-2 rounded">
+                    <input type="password" id="sbKey" placeholder="Supabase Anon Key" class="border p-2 rounded">
+                    <button onclick="saveConfig()" class="bg-indigo-600 text-white p-2 rounded">Simpan Konfigurasi</button>
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- MODAL FORM TAMBAH/EDIT APLIKASI -->
-    <div id="projectModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative space-y-4">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Tambah Aplikasi Baru</h3>
-                <button onclick="closeProjectModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <form id="projectForm" onsubmit="handleSaveProject(event)" class="space-y-4">
-                <input type="hidden" id="projectId">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Aplikasi</label>
-                    <input type="text" id="projectTitle" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-600 outline-none" placeholder="Cth: E-Commerce Dashboard">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">URL Gambar / Thumbnail (Opsional)</label>
-                    <input type="url" id="projectImage" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-600 outline-none" placeholder="https://source.unsplash.com/random/600x400?app">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Deskripsi Singkat</label>
-                    <textarea id="projectDesc" rows="3" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-600 outline-none" placeholder="Penjelasan singkat mengenai fitur aplikasi..."></textarea>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Link Live Demo (URL)</label>
-                    <input type="url" id="projectLink" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-600 outline-none" placeholder="https://example.com">
-                </div>
-                <div class="flex justify-end space-x-3 pt-3">
-                    <button type="button" onclick="closeProjectModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold transition">Batal</button>
-                    <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">Simpan</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- JAVASCRIPT LOGIC (CRUD & AUTH) -->
     <script>
-        // Data awal default jika localStorage kosong
-        const defaultProjects = [
-            {
-                id: 1,
-                title: "Sistem Kasir POS Cloud",
-                image: "https://images.unsplash.com/photo-1556742049-0a67d553c299?auto=format&fit=crop&w=600&q=80",
-                desc: "Aplikasi Point of Sales berbasis web untuk manajemen inventaris toko dan laporan keuangan otomatis.",
-                link: "https://example.com"
-            },
-            {
-                id: 2,
-                title: "Task Management Pro",
-                image: "https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=600&q=80",
-                desc: "Aplikasi kolaborasi tim berbasiskan Kanban board untuk memudahkan manajemen tugas harian perusahaan.",
-                link: "https://example.com"
+        // 1. Inisialisasi Supabase aman dari localStorage
+        let supabase = null;
+        function initSupabase() {
+            const url = localStorage.getItem('sb_url');
+            const key = localStorage.getItem('sb_key');
+            if (url && key) {
+                supabase = supabase.createClient(url, key);
+                return true;
             }
-        ];
-
-        // Inisialisasi data di LocalStorage
-        if (!localStorage.getItem('portfolio_projects')) {
-            localStorage.setItem('portfolio_projects', JSON.stringify(defaultProjects));
+            return false;
         }
 
-        // Cek status login admin sederhana
-        let isAdminLoggedIn = localStorage.getItem('admin_logged') === 'true';
-        checkAdminState();
-
-        function checkAdminState() {
-            const adminQuickAction = document.getElementById('adminQuickAction');
-            if (isAdminLoggedIn) {
-                adminQuickAction.classList.remove('hidden');
-            } else {
-                adminQuickAction.classList.add('hidden');
-            }
-            renderPublicProjects();
+        // 2. Simpan config (Local only, tidak ter-upload ke server)
+        function saveConfig() {
+            localStorage.setItem('sb_url', document.getElementById('sbUrl').value);
+            localStorage.setItem('sb_key', document.getElementById('sbKey').value);
+            alert('Konfigurasi tersimpan. Aplikasi akan dimuat ulang.');
+            location.reload();
         }
 
-        // Render Data ke Halaman Publik
-        function renderPublicProjects() {
-            const projects = JSON.parse(localStorage.getItem('portfolio_projects')) || [];
-            const grid = document.getElementById('publicProjectGrid');
-            grid.innerHTML = '';
-
-            if (projects.length === 0) {
-                grid.innerHTML = `<p class="text-slate-500 col-span-3 text-center py-8">Belum ada aplikasi dalam galeri.</p>`;
+        // 3. Logika Auth
+        async function handleAuthAction() {
+            if (!initSupabase()) {
+                alert("Konfigurasi Supabase belum diatur!");
+                document.getElementById('adminPanel').classList.remove('hidden');
                 return;
             }
-
-            projects.forEach(p => {
-                const imgUrl = p.image ? p.image : 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80';
-                grid.innerHTML += `
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col transition hover:shadow-md">
-                        <div class="h-48 overflow-hidden bg-slate-100">
-                            <img src="${imgUrl}" alt="${p.title}" class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow space-y-4">
-                            <h3 class="text-xl font-bold text-slate-900">${p.title}</h3>
-                            <p class="text-slate-600 text-sm flex-grow">${p.desc}</p>
-                            <div class="pt-2">
-                                <a href="${p.link}" target="_blank" class="inline-flex items-center justify-center w-full bg-brand-50 hover:bg-brand-600 hover:text-white text-brand-700 font-semibold py-2.5 rounded-xl transition text-sm">
-                                    <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i> Kunjungi Live App
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
+            // Implementasi login/daftar menggunakan supabase.auth.signInWithPassword dll
+            alert("Login/Daftar diarahkan ke Supabase Auth");
         }
 
-        // Render Data ke Tabel Admin (CRUD)
-        function renderAdminTable() {
-            const projects = JSON.parse(localStorage.getItem('portfolio_projects')) || [];
-            const tbody = document.getElementById('adminTableBody');
-            tbody.innerHTML = '';
-
-            if (projects.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-500">Tidak ada data ditemukan.</td></tr>`;
-                return;
+        // Cek status saat load
+        window.onload = () => {
+            if (initSupabase()) {
+                document.getElementById('adminPanel').classList.remove('hidden');
+                // Tambahkan logika pemanggilan data jasa di sini
             }
-
-            projects.forEach(p => {
-                tbody.innerHTML += `
-                    <tr class="hover:bg-slate-50/50">
-                        <td class="p-4 font-semibold text-slate-900">${p.title}</td>
-                        <td class="p-4 text-slate-600 max-w-xs truncate">${p.desc}</td>
-                        <td class="p-4 text-blue-600 underline"><a href="${p.link}" target="_blank">${p.link}</a></td>
-                        <td class="p-4 text-center space-x-2">
-                            <button onclick="openEditModal(${p.id})" class="bg-amber-100 hover:bg-amber-200 text-amber-800 px-3 py-1.5 rounded-lg text-xs font-semibold transition"><i class="fa-solid fa-pen"></i></button>
-                            <button onclick="deleteProject(${p.id})" class="bg-red-100 hover:bg-red-200 text-red-800 px-3 py-1.5 rounded-lg text-xs font-semibold transition"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>
-                `;
-            });
-        }
-
-        // Auth Modal Control
-        function openLoginModal() {
-            if (isAdminLoggedIn) {
-                openDashboard();
-            } else {
-                document.getElementById('loginModal').classList.remove('hidden');
-            }
-        }
-        function closeLoginModal() {
-            document.getElementById('loginModal').classList.add('hidden');
-        }
-
-        function handleLogin(e) {
-            e.preventDefault();
-            const u = document.getElementById('username').value;
-            const p = document.getElementById('password').value;
-            const err = document.getElementById('loginError');
-
-            if (u === 'admin' && p === 'admin123') {
-                isAdminLoggedIn = true;
-                localStorage.setItem('admin_logged', 'true');
-                err.classList.add('hidden');
-                closeLoginModal();
-                checkAdminState();
-                openDashboard();
-            } else {
-                err.classList.remove('hidden');
-            }
-        }
-
-        function openDashboard() {
-            document.getElementById('adminDashboard').classList.remove('hidden');
-            renderAdminTable();
-        }
-        function closeDashboard() {
-            document.getElementById('adminDashboard').classList.add('hidden');
-        }
-
-        // Project Form Modal (Create & Update)
-        function openAddModal() {
-            document.getElementById('modalTitle').innerText = 'Tambah Aplikasi Baru';
-            document.getElementById('projectForm').reset();
-            document.getElementById('projectId').value = '';
-            document.getElementById('projectModal').classList.remove('hidden');
-        }
-
-        function openEditModal(id) {
-            const projects = JSON.parse(localStorage.getItem('portfolio_projects')) || [];
-            const p = projects.find(item => item.id === id);
-            if (!p) return;
-
-            document.getElementById('modalTitle').innerText = 'Edit Aplikasi';
-            document.getElementById('projectId').value = p.id;
-            document.getElementById('projectTitle').value = p.title;
-            document.getElementById('projectImage').value = p.image || '';
-            document.getElementById('projectDesc').value = p.desc;
-            document.getElementById('projectLink').value = p.link;
-
-            document.getElementById('projectModal').classList.remove('hidden');
-        }
-
-        function closeProjectModal() {
-            document.getElementById('projectModal').classList.add('hidden');
-        }
-
-        function handleSaveProject(e) {
-            e.preventDefault();
-            const id = document.getElementById('projectId').value;
-            const title = document.getElementById('projectTitle').value;
-            const image = document.getElementById('projectImage').value;
-            const desc = document.getElementById('projectDesc').value;
-            const link = document.getElementById('projectLink').value;
-
-            let projects = JSON.parse(localStorage.getItem('portfolio_projects')) || [];
-
-            if (id) {
-                // Update
-                projects = projects.map(p => p.id == id ? { id: Number(id), title, image, desc, link } : p);
-            } else {
-                // Create
-                const newId = projects.length > 0 ? Math.max(...projects.map(p => p.id)) + 1 : 1;
-                projects.push({ id: newId, title, image, desc, link });
-            }
-
-            localStorage.setItem('portfolio_projects', JSON.stringify(projects));
-            closeProjectModal();
-            renderAdminTable();
-            renderPublicProjects();
-        }
-
-        // Delete
-        function deleteProject(id) {
-            if (confirm('Apakah Anda yakin ingin menghapus aplikasi ini dari galeri?')) {
-                let projects = JSON.parse(localStorage.getItem('portfolio_projects')) || [];
-                projects = projects.filter(p => p.id !== id);
-                localStorage.setItem('portfolio_projects', JSON.stringify(projects));
-                renderAdminTable();
-                renderPublicProjects();
-            }
-        }
-
-        // Jalankan render saat halaman dimuat
-        renderPublicProjects();
+        };
     </script>
 </body>
 </html>
