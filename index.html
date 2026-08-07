@@ -1,85 +1,108 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Pemesanan Aplikasi</title>
+    <title>AppBuilder | Professional Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="bg-slate-50 text-slate-900">
 
     <!-- Navigasi -->
-    <nav class="bg-white shadow-sm p-4 flex justify-between items-center">
+    <nav class="bg-white shadow-sm p-4 flex justify-between items-center px-10">
         <h1 class="font-bold text-xl">AppBuilder</h1>
-        <button id="authBtn" onclick="handleAuthAction()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg">Login / Daftar</button>
+        <button id="authBtn" onclick="handleAuthAction()" class="bg-indigo-600 text-white px-5 py-2 rounded-lg font-semibold">Admin Login</button>
     </nav>
 
-    <!-- Halaman Utama -->
-    <main class="max-w-4xl mx-auto p-6">
-        <div id="content" class="space-y-6">
-            <h2 class="text-3xl font-bold">Selamat Datang di Portal Pemesanan</h2>
-            <div id="servicesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Data Jasa akan dimuat di sini -->
+    <main class="max-w-5xl mx-auto p-10">
+        <!-- Panel Konfigurasi (Admin Only) -->
+        <div id="adminPanel" class="hidden bg-white p-8 rounded-2xl shadow-sm border border-slate-200 mb-10">
+            <h2 class="text-xl font-bold mb-4">⚙️ Konfigurasi Supabase (Private)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input type="password" id="sbUrl" placeholder="Supabase URL" class="border p-2 rounded">
+                <input type="password" id="sbKey" placeholder="Supabase Anon Key" class="border p-2 rounded">
+                <button onclick="saveSupabaseConfig()" class="bg-green-600 text-white p-2 rounded">Simpan & Aktifkan</button>
+                <button onclick="logoutSupabase()" class="bg-red-500 text-white p-2 rounded">Reset/Logout</button>
             </div>
         </div>
 
-        <!-- Panel Admin (Tersembunyi secara default) -->
-        <div id="adminPanel" class="hidden space-y-6 mt-10">
-            <h2 class="text-2xl font-bold">Dashboard Admin</h2>
-            
-            <!-- Konfigurasi Supabase -->
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                <h3 class="font-bold text-lg mb-4">Konfigurasi Koneksi (Pribadi)</h3>
-                <div class="grid grid-cols-1 gap-4">
-                    <input type="password" id="sbUrl" placeholder="Supabase URL" class="border p-2 rounded">
-                    <input type="password" id="sbKey" placeholder="Supabase Anon Key" class="border p-2 rounded">
-                    <button onclick="saveConfig()" class="bg-indigo-600 text-white p-2 rounded">Simpan Konfigurasi</button>
-                </div>
-            </div>
+        <!-- Konten Utama -->
+        <div id="content" class="text-center">
+            <h1 class="text-4xl font-bold mb-4">Selamat Datang</h1>
+            <p id="statusMsg">Sistem sedang berjalan dalam mode lokal.</p>
+        </div>
+
+        <!-- Form Auth -->
+        <div id="authForm" class="hidden bg-white p-8 rounded-2xl shadow-lg border border-slate-200 max-w-md mx-auto">
+            <h2 id="formTitle" class="text-2xl font-bold mb-6">Daftar Akun</h2>
+            <input type="email" id="email" placeholder="Email" class="w-full border p-2 rounded mb-4">
+            <input type="password" id="password" placeholder="Password" class="w-full border p-2 rounded mb-4">
+            <button onclick="processAuth()" id="submitBtn" class="w-full bg-indigo-600 text-white p-2 rounded mb-4">Daftar</button>
+            <p class="text-sm text-center">
+                <a href="#" onclick="toggleAuthMode()" class="text-indigo-600">Sudah punya akun? Login di sini</a>
+            </p>
         </div>
     </main>
 
     <script>
-        // 1. Inisialisasi Supabase aman dari localStorage
         let supabase = null;
-        function initSupabase() {
-            const url = localStorage.getItem('sb_url');
-            const key = localStorage.getItem('sb_key');
-            if (url && key) {
-                supabase = supabase.createClient(url, key);
-                return true;
-            }
-            return false;
+        let isLoginMode = false;
+        const isSupabaseConfigured = localStorage.getItem('sb_url') && localStorage.getItem('sb_key');
+
+        // Inisialisasi Supabase
+        if (isSupabaseConfigured) {
+            supabase = supabase.createClient(localStorage.getItem('sb_url'), localStorage.getItem('sb_key'));
+            document.getElementById('authBtn').innerText = "Login / Daftar";
+            document.getElementById('statusMsg').innerText = "Mode Cloud Supabase Aktif.";
+            document.getElementById('adminPanel').classList.remove('hidden');
         }
 
-        // 2. Simpan config (Local only, tidak ter-upload ke server)
-        function saveConfig() {
+        function saveSupabaseConfig() {
             localStorage.setItem('sb_url', document.getElementById('sbUrl').value);
             localStorage.setItem('sb_key', document.getElementById('sbKey').value);
-            alert('Konfigurasi tersimpan. Aplikasi akan dimuat ulang.');
+            alert('Konfigurasi tersimpan. Halaman akan dimuat ulang.');
             location.reload();
         }
 
-        // 3. Logika Auth
-        async function handleAuthAction() {
-            if (!initSupabase()) {
-                alert("Konfigurasi Supabase belum diatur!");
-                document.getElementById('adminPanel').classList.remove('hidden');
-                return;
-            }
-            // Implementasi login/daftar menggunakan supabase.auth.signInWithPassword dll
-            alert("Login/Daftar diarahkan ke Supabase Auth");
+        function logoutSupabase() {
+            localStorage.clear();
+            location.reload();
         }
 
-        // Cek status saat load
-        window.onload = () => {
-            if (initSupabase()) {
-                document.getElementById('adminPanel').classList.remove('hidden');
-                // Tambahkan logika pemanggilan data jasa di sini
+        function toggleAuthMode() {
+            isLoginMode = !isLoginMode;
+            document.getElementById('formTitle').innerText = isLoginMode ? 'Login' : 'Daftar';
+            document.getElementById('submitBtn').innerText = isLoginMode ? 'Login' : 'Daftar';
+        }
+
+        async function handleAuthAction() {
+            if (isSupabaseConfigured) {
+                document.getElementById('content').classList.add('hidden');
+                document.getElementById('authForm').classList.remove('hidden');
+            } else {
+                const pass = prompt("Masukkan Password Admin:");
+                if (pass === "admin123") {
+                    localStorage.setItem('local_admin', 'true');
+                    location.reload();
+                }
             }
-        };
+        }
+
+        async function processAuth() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (isLoginMode) {
+                const { error } = await supabase.auth.signInWithPassword({ email, password });
+                if (error) alert(error.message);
+                else { alert('Login Berhasil!'); location.reload(); }
+            } else {
+                const { error } = await supabase.auth.signUp({ email, password });
+                if (error) alert(error.message);
+                else alert('Registrasi berhasil! Silakan cek email.');
+            }
+        }
     </script>
 </body>
 </html>
